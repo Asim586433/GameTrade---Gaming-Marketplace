@@ -13,6 +13,7 @@
             --success: #00b894;
             --warning: #fdcb6e;
             --danger: #e17055;
+            --gray: #dfe6e9;
         }
         
         * {
@@ -25,6 +26,9 @@
         body {
             background-color: #f8f9fa;
             color: var(--dark);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
         }
         
         .container {
@@ -55,6 +59,7 @@
             font-size: 24px;
             font-weight: 700;
             color: var(--primary);
+            text-decoration: none;
         }
         
         .logo i {
@@ -77,7 +82,7 @@
             transition: color 0.3s;
         }
         
-        .nav-links a:hover {
+        .nav-links a:hover, .nav-links a.active {
             color: var(--primary);
         }
         
@@ -93,6 +98,9 @@
             cursor: pointer;
             transition: all 0.3s;
             border: none;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
         }
         
         .btn-outline {
@@ -106,9 +114,35 @@
             color: white;
         }
         
+        .btn-success {
+            background: var(--success);
+            color: white;
+        }
+        
+        .btn-warning {
+            background: var(--warning);
+            color: var(--dark);
+        }
+        
+        .btn-danger {
+            background: var(--danger);
+            color: white;
+        }
+        
         .btn:hover {
             transform: translateY(-2px);
             box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        
+        /* Page Container */
+        .page-container {
+            display: none;
+            flex: 1;
+            padding: 30px 0;
+        }
+        
+        .page-container.active {
+            display: block;
         }
         
         /* Hero Section */
@@ -118,6 +152,7 @@
             padding: 80px 0;
             text-align: center;
             margin-bottom: 40px;
+            border-radius: 8px;
         }
         
         .hero h1 {
@@ -199,6 +234,7 @@
             overflow: hidden;
             box-shadow: 0 4px 6px rgba(0,0,0,0.05);
             transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
         }
         
         .product-card:hover {
@@ -208,12 +244,19 @@
         
         .product-image {
             height: 180px;
-            background-color: #eee;
+            background-color: var(--gray);
             display: flex;
             align-items: center;
             justify-content: center;
             color: #999;
             font-size: 14px;
+            position: relative;
+        }
+        
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
         }
         
         .product-info {
@@ -280,6 +323,12 @@
             color: var(--dark);
         }
         
+        .balance {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--primary);
+        }
+        
         .tabs {
             display: flex;
             border-bottom: 1px solid #eee;
@@ -306,13 +355,13 @@
             display: block;
         }
         
-        .orders-list, .messages-list {
+        .orders-list, .messages-list, .listings-list {
             display: flex;
             flex-direction: column;
             gap: 15px;
         }
         
-        .order-item, .message-item {
+        .order-item, .message-item, .listing-item {
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -321,17 +370,17 @@
             border-radius: 4px;
         }
         
-        .order-info, .message-info {
+        .order-info, .message-info, .listing-info {
             display: flex;
             flex-direction: column;
             gap: 5px;
         }
         
-        .order-title, .message-sender {
+        .order-title, .message-sender, .listing-title {
             font-weight: 500;
         }
         
-        .order-status, .message-time {
+        .order-status, .message-time, .listing-status {
             font-size: 14px;
             color: #666;
         }
@@ -350,7 +399,17 @@
         
         .status-completed {
             background: rgba(0, 184, 148, 0.2);
-            color: #00b894;
+            color: var(--success);
+        }
+        
+        .status-active {
+            background: rgba(108, 92, 231, 0.2);
+            color: var(--primary);
+        }
+        
+        .action-buttons {
+            display: flex;
+            gap: 10px;
         }
         
         /* Chat System */
@@ -467,11 +526,167 @@
             cursor: pointer;
         }
         
+        /* Product Detail Page */
+        .product-detail {
+            display: flex;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .product-gallery {
+            flex: 1;
+        }
+        
+        .main-image {
+            width: 100%;
+            height: 400px;
+            background-color: var(--gray);
+            border-radius: 8px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #999;
+        }
+        
+        .thumbnail-gallery {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .thumbnail {
+            width: 80px;
+            height: 80px;
+            background-color: var(--gray);
+            border-radius: 4px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+        }
+        
+        .product-details {
+            flex: 1;
+        }
+        
+        .product-header {
+            margin-bottom: 20px;
+        }
+        
+        .product-category {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 5px;
+        }
+        
+        .product-name {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+        
+        .product-rating {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .product-price-large {
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+        
+        .product-description {
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+        
+        .product-actions {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        
+        .seller-info {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+        }
+        
+        .seller-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .seller-stats {
+            display: flex;
+            gap: 20px;
+        }
+        
+        .stat {
+            text-align: center;
+        }
+        
+        .stat-value {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--primary);
+        }
+        
+        .stat-label {
+            font-size: 14px;
+            color: #666;
+        }
+        
+        /* Create Listing Form */
+        .create-listing {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 16px;
+        }
+        
+        .form-textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+        
+        .form-row {
+            display: flex;
+            gap: 20px;
+        }
+        
+        .form-col {
+            flex: 1;
+        }
+        
         /* Footer */
         footer {
             background: var(--dark);
             color: white;
             padding: 50px 0 20px;
+            margin-top: auto;
         }
         
         .footer-content {
@@ -512,6 +727,53 @@
             font-size: 14px;
         }
         
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal.active {
+            display: flex;
+        }
+        
+        .modal-content {
+            background: white;
+            border-radius: 8px;
+            padding: 30px;
+            max-width: 500px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .modal-title {
+            font-size: 24px;
+        }
+        
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: #666;
+        }
+        
         /* Responsive */
         @media (max-width: 768px) {
             .navbar {
@@ -540,6 +802,15 @@
                 width: 100%;
                 height: 30%;
             }
+            
+            .product-detail {
+                flex-direction: column;
+            }
+            
+            .form-row {
+                flex-direction: column;
+                gap: 0;
+            }
         }
     </style>
 </head>
@@ -548,50 +819,121 @@
     <header>
         <div class="container">
             <nav class="navbar">
-                <div class="logo">
+                <a href="#" class="logo" data-page="home">
                     <i>🎮</i> GameTrade
-                </div>
+                </a>
                 <ul class="nav-links">
-                    <li><a href="#" class="active">Home</a></li>
-                    <li><a href="#">Marketplace</a></li>
-                    <li><a href="#">Sell</a></li>
-                    <li><a href="#">Support</a></li>
+                    <li><a href="#" class="active" data-page="home">Home</a></li>
+                    <li><a href="#" data-page="marketplace">Marketplace</a></li>
+                    <li><a href="#" data-page="sell">Sell</a></li>
+                    <li><a href="#" data-page="dashboard">Dashboard</a></li>
                 </ul>
                 <div class="auth-buttons">
-                    <button class="btn btn-outline">Log In</button>
-                    <button class="btn btn-primary">Sign Up</button>
+                    <button class="btn btn-outline" id="loginBtn">Log In</button>
+                    <button class="btn btn-primary" id="signupBtn">Sign Up</button>
                 </div>
             </nav>
         </div>
     </header>
 
-    <!-- Hero Section -->
-    <section class="hero">
+    <!-- Home Page -->
+    <div class="page-container active" id="home-page">
         <div class="container">
-            <h1>Trade Games, Connect with Gamers</h1>
-            <p>Buy and sell gaming accounts, items, and services securely with our trusted marketplace.</p>
-            <div class="search-bar">
-                <input type="text" placeholder="Search for games, items, or services...">
-                <button>Search</button>
-            </div>
-        </div>
-    </section>
+            <!-- Hero Section -->
+            <section class="hero">
+                <h1>Trade Games, Connect with Gamers</h1>
+                <p>Buy and sell gaming accounts, items, and services securely with our trusted marketplace.</p>
+                <div class="search-bar">
+                    <input type="text" placeholder="Search for games, items, or services...">
+                    <button>Search</button>
+                </div>
+            </section>
 
-    <!-- Marketplace Section -->
-    <section class="marketplace">
+            <!-- Featured Listings -->
+            <section class="marketplace">
+                <h2 class="section-title">Featured Listings</h2>
+                
+                <div class="products">
+                    <!-- Product 1 -->
+                    <div class="product-card" data-product="1">
+                        <div class="product-image">
+                            [Legendary Sword Image]
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Legendary Sword of Destiny</h3>
+                            <div class="product-seller">
+                                <div class="seller-avatar"></div>
+                                EliteGamer123
+                            </div>
+                            <div class="product-price">$45.99</div>
+                            <div class="product-meta">
+                                <div class="rating">★★★★★ (128)</div>
+                                <div>MMORPG</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Product 2 -->
+                    <div class="product-card" data-product="2">
+                        <div class="product-image">
+                            [Fortnite Account Image]
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Fortnite Account - Rare Skins</h3>
+                            <div class="product-seller">
+                                <div class="seller-avatar"></div>
+                                SkinTrader
+                            </div>
+                            <div class="product-price">$89.50</div>
+                            <div class="product-meta">
+                                <div class="rating">★★★★☆ (64)</div>
+                                <div>Battle Royale</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Product 3 -->
+                    <div class="product-card" data-product="3">
+                        <div class="product-image">
+                            [WoW Boost Image]
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">WoW Mythic+ Boost Service</h3>
+                            <div class="product-seller">
+                                <div class="seller-avatar"></div>
+                                ProBoosters
+                            </div>
+                            <div class="product-price">$25.00</div>
+                            <div class="product-meta">
+                                <div class="rating">★★★★★ (342)</div>
+                                <div>MMORPG</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div style="text-align: center;">
+                    <a href="#" class="btn btn-primary" data-page="marketplace">View All Listings</a>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <!-- Marketplace Page -->
+    <div class="page-container" id="marketplace-page">
         <div class="container">
-            <h2 class="section-title">Featured Listings</h2>
+            <h1 class="section-title">Game Marketplace</h1>
             
             <div class="filters">
                 <div class="filter-group">
-                    <select class="filter-select">
+                    <select class="filter-select" id="categoryFilter">
                         <option>All Categories</option>
                         <option>Game Accounts</option>
                         <option>In-Game Items</option>
                         <option>Boosting Services</option>
                         <option>Game Codes</option>
                     </select>
-                    <select class="filter-select">
+                    <select class="filter-select" id="platformFilter">
                         <option>Any Platform</option>
                         <option>PC</option>
                         <option>PlayStation</option>
@@ -600,7 +942,7 @@
                     </select>
                 </div>
                 <div class="filter-group">
-                    <select class="filter-select">
+                    <select class="filter-select" id="sortFilter">
                         <option>Sort by: Featured</option>
                         <option>Price: Low to High</option>
                         <option>Price: High to Low</option>
@@ -611,222 +953,337 @@
             </div>
             
             <div class="products">
-                <!-- Product 1 -->
-                <div class="product-card">
-                    <div class="product-image">
-                        [Legendary Sword Image]
-                    </div>
-                    <div class="product-info">
-                        <h3 class="product-title">Legendary Sword of Destiny</h3>
-                        <div class="product-seller">
-                            <div class="seller-avatar"></div>
-                            EliteGamer123
-                        </div>
-                        <div class="product-price">$45.99</div>
-                        <div class="product-meta">
-                            <div class="rating">★★★★★ (128)</div>
-                            <div>MMORPG</div>
-                        </div>
-                    </div>
-                </div>
-                
-                <!-- Product 2 -->
-                <div class="product-card">
-                    <div class="product-image">
-                        [Fortnite Account Image]
-                    </div>
-                    <div class="product-info">
-                        <h3 class="product-title">Fortnite Account - Rare Skins</h3>
-                        <div class="product-seller">
-                            <div class="seller-avatar"></div>
-                            SkinTrader
-                        </div>
-                        <div class="product-price">$89.50</div>
-                        <div class="product-meta">
-                            <div class="rating">★★★★☆ (64)</div>
-                            <div>Battle Royale</div>
-                        </div>
-                    </div>
-                </div>
-                
-                <!-- Product 3 -->
-                <div class="product-card">
-                    <div class="product-image">
-                        [WoW Boost Image]
-                    </div>
-                    <div class="product-info">
-                        <h3 class="product-title">WoW Mythic+ Boost Service</h3>
-                        <div class="product-seller">
-                            <div class="seller-avatar"></div>
-                            ProBoosters
-                        </div>
-                        <div class="product-price">$25.00</div>
-                        <div class="product-meta">
-                            <div class="rating">★★★★★ (342)</div>
-                            <div>MMORPG</div>
-                        </div>
-                    </div>
-                </div>
-                
-                <!-- Product 4 -->
-                <div class="product-card">
-                    <div class="product-image">
-                        [PS5 Game Code Image]
-                    </div>
-                    <div class="product-info">
-                        <h3 class="product-title">God of War Ragnarok PS5 Code</h3>
-                        <div class="product-seller">
-                            <div class="seller-avatar"></div>
-                            CodeMaster
-                        </div>
-                        <div class="product-price">$49.99</div>
-                        <div class="product-meta">
-                            <div class="rating">★★★★★ (89)</div>
-                            <div>Action</div>
-                        </div>
-                    </div>
-                </div>
+                <!-- Products will be loaded here by JavaScript -->
             </div>
         </div>
-    </section>
+    </div>
 
-    <!-- Dashboard Section -->
-    <section class="dashboard">
+    <!-- Product Detail Page -->
+    <div class="page-container" id="product-page">
         <div class="container">
-            <div class="dashboard-header">
-                <h2 class="dashboard-title">Your Dashboard</h2>
-                <div class="balance">Balance: $125.50</div>
-            </div>
-            
-            <div class="tabs">
-                <div class="tab active" data-tab="orders">Orders</div>
-                <div class="tab" data-tab="messages">Messages</div>
-                <div class="tab" data-tab="listings">Your Listings</div>
-                <div class="tab" data-tab="earnings">Earnings</div>
-            </div>
-            
-            <div class="tab-content active" id="orders">
-                <div class="orders-list">
-                    <div class="order-item">
-                        <div class="order-info">
-                            <div class="order-title">Legendary Sword of Destiny</div>
-                            <div class="order-status">Order #GT7832 • Placed on Oct 12, 2023</div>
+            <div class="product-detail">
+                <div class="product-gallery">
+                    <div class="main-image">
+                        [Product Main Image]
+                    </div>
+                    <div class="thumbnail-gallery">
+                        <div class="thumbnail">Thumb 1</div>
+                        <div class="thumbnail">Thumb 2</div>
+                        <div class="thumbnail">Thumb 3</div>
+                    </div>
+                </div>
+                
+                <div class="product-details">
+                    <div class="product-header">
+                        <div class="product-category" id="product-category">MMORPG • In-Game Item</div>
+                        <h1 class="product-name" id="product-name">Legendary Sword of Destiny</h1>
+                        <div class="product-rating">
+                            <div class="rating">★★★★★</div>
+                            <div>(128 reviews)</div>
                         </div>
-                        <div class="status-badge status-pending">Pending Delivery</div>
+                        <div class="product-price-large" id="product-price">$45.99</div>
                     </div>
                     
-                    <div class="order-item">
-                        <div class="order-info">
-                            <div class="order-title">Fortnite Account - Rare Skins</div>
-                            <div class="order-status">Order #GT7819 • Placed on Oct 10, 2023</div>
-                        </div>
-                        <div class="status-badge status-completed">Completed</div>
+                    <div class="product-description" id="product-description">
+                        This legendary sword is one of the rarest items in the game, with only 50 in existence. It provides +50 strength, +30 agility, and a special ability that deals 200% damage to dragon-type enemies. Perfect for end-game content and PvP battles.
                     </div>
                     
-                    <div class="order-item">
-                        <div class="order-info">
-                            <div class="order-title">WoW Mythic+ Boost Service</div>
-                            <div class="order-status">Order #GT7805 • Placed on Oct 5, 2023</div>
+                    <div class="product-actions">
+                        <button class="btn btn-primary" style="flex: 2;">Buy Now</button>
+                        <button class="btn btn-outline" style="flex: 1;">Add to Cart</button>
+                    </div>
+                    
+                    <div class="seller-info">
+                        <div class="seller-header">
+                            <div class="seller-avatar" style="width: 50px; height: 50px;"></div>
+                            <div>
+                                <h3 id="seller-name">EliteGamer123</h3>
+                                <div class="rating">★★★★★ (4.9/5)</div>
+                            </div>
                         </div>
-                        <div class="status-badge status-completed">Completed</div>
+                        <div class="seller-stats">
+                            <div class="stat">
+                                <div class="stat-value">98%</div>
+                                <div class="stat-label">Positive Rating</div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-value">342</div>
+                                <div class="stat-label">Sales</div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-value">2 days</div>
+                                <div class="stat-label">Avg. Response</div>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
             
-            <div class="tab-content" id="messages">
-                <div class="messages-list">
-                    <div class="message-item">
-                        <div class="message-info">
-                            <div class="message-sender">EliteGamer123</div>
-                            <div class="message-time">Today, 2:30 PM</div>
+            <!-- Chat System -->
+            <section class="chat-system">
+                <h2 class="section-title">Direct Messages</h2>
+                
+                <div class="chat-container">
+                    <div class="chat-sidebar">
+                        <div class="chat-contact active">
+                            <div class="contact-avatar"></div>
+                            <div class="contact-info">
+                                <div class="contact-name">EliteGamer123</div>
+                                <div class="contact-preview">Hey, when can you deliver the sword?</div>
+                            </div>
                         </div>
-                        <div class="message-preview">Hey, when can you deliver the sword?</div>
+                        
+                        <div class="chat-contact">
+                            <div class="contact-avatar"></div>
+                            <div class="contact-info">
+                                <div class="contact-name">ProBoosters</div>
+                                <div class="contact-preview">Your boost is complete! Please confirm...</div>
+                            </div>
+                        </div>
+                        
+                        <div class="chat-contact">
+                            <div class="contact-avatar"></div>
+                            <div class="contact-info">
+                                <div class="contact-name">SkinTrader</div>
+                                <div class="contact-preview">I'm interested in your Fortnite account</div>
+                            </div>
+                        </div>
                     </div>
                     
-                    <div class="message-item">
-                        <div class="message-info">
-                            <div class="message-sender">ProBoosters</div>
-                            <div class="message-time">Yesterday, 5:45 PM</div>
-                        </div>
-                        <div class="message-preview">Your boost is complete! Please confirm...</div>
-                    </div>
-                    
-                    <div class="message-item">
-                        <div class="message-info">
-                            <div class="message-sender">GameTrade Support</div>
-                            <div class="message-time">Oct 8, 2023</div>
-                        </div>
-                        <div class="message-preview">Your account verification is complete.</div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Chat System -->
-    <section class="chat-system">
-        <div class="container">
-            <h2 class="section-title">Direct Messages</h2>
-            
-            <div class="chat-container">
-                <div class="chat-sidebar">
-                    <div class="chat-contact active">
-                        <div class="contact-avatar"></div>
-                        <div class="contact-info">
+                    <div class="chat-main">
+                        <div class="chat-header">
+                            <div class="contact-avatar"></div>
                             <div class="contact-name">EliteGamer123</div>
-                            <div class="contact-preview">Hey, when can you deliver the sword?</div>
+                        </div>
+                        
+                        <div class="chat-messages">
+                            <div class="message received">
+                                Hi, I purchased your Legendary Sword. When can you deliver it?
+                            </div>
+                            
+                            <div class="message sent">
+                                Hello! I can deliver it within the next 2 hours. Is that okay?
+                            </div>
+                            
+                            <div class="message received">
+                                Yes, that works for me. Please send it to my character "DragonSlayer".
+                            </div>
+                            
+                            <div class="message sent">
+                                Will do! I'll notify you once the transaction is complete.
+                            </div>
+                        </div>
+                        
+                        <div class="chat-input">
+                            <input type="text" placeholder="Type your message...">
+                            <button>➤</button>
                         </div>
                     </div>
-                    
-                    <div class="chat-contact">
-                        <div class="contact-avatar"></div>
-                        <div class="contact-info">
-                            <div class="contact-name">ProBoosters</div>
-                            <div class="contact-preview">Your boost is complete! Please confirm...</div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <!-- Sell Page -->
+    <div class="page-container" id="sell-page">
+        <div class="container">
+            <h1 class="section-title">Create a New Listing</h1>
+            
+            <div class="create-listing">
+                <div class="form-group">
+                    <label class="form-label">Product Title</label>
+                    <input type="text" class="form-control" placeholder="e.g., Legendary Sword of Destiny">
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-col">
+                        <div class="form-group">
+                            <label class="form-label">Category</label>
+                            <select class="form-control">
+                                <option>Select Category</option>
+                                <option>Game Accounts</option>
+                                <option>In-Game Items</option>
+                                <option>Boosting Services</option>
+                                <option>Game Codes</option>
+                                <option>Other</option>
+                            </select>
                         </div>
                     </div>
-                    
-                    <div class="chat-contact">
-                        <div class="contact-avatar"></div>
-                        <div class="contact-info">
-                            <div class="contact-name">SkinTrader</div>
-                            <div class="contact-preview">I'm interested in your Fortnite account</div>
+                    <div class="form-col">
+                        <div class="form-group">
+                            <label class="form-label">Platform</label>
+                            <select class="form-control">
+                                <option>Select Platform</option>
+                                <option>PC</option>
+                                <option>PlayStation</option>
+                                <option>Xbox</option>
+                                <option>Mobile</option>
+                                <option>Cross-Platform</option>
+                            </select>
                         </div>
                     </div>
                 </div>
                 
-                <div class="chat-main">
-                    <div class="chat-header">
-                        <div class="contact-avatar"></div>
-                        <div class="contact-name">EliteGamer123</div>
-                    </div>
-                    
-                    <div class="chat-messages">
-                        <div class="message received">
-                            Hi, I purchased your Legendary Sword. When can you deliver it?
-                        </div>
-                        
-                        <div class="message sent">
-                            Hello! I can deliver it within the next 2 hours. Is that okay?
-                        </div>
-                        
-                        <div class="message received">
-                            Yes, that works for me. Please send it to my character "DragonSlayer".
-                        </div>
-                        
-                        <div class="message sent">
-                            Will do! I'll notify you once the transaction is complete.
+                <div class="form-row">
+                    <div class="form-col">
+                        <div class="form-group">
+                            <label class="form-label">Price ($)</label>
+                            <input type="number" class="form-control" placeholder="0.00" min="0" step="0.01">
                         </div>
                     </div>
+                    <div class="form-col">
+                        <div class="form-group">
+                            <label class="form-label">Quantity Available</label>
+                            <input type="number" class="form-control" placeholder="1" min="1">
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Product Description</label>
+                    <textarea class="form-control form-textarea" placeholder="Describe your product in detail..."></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Product Images</label>
+                    <div style="border: 2px dashed #ddd; padding: 30px; text-align: center; border-radius: 4px;">
+                        <p>Drag and drop images here or click to upload</p>
+                        <button class="btn btn-outline" style="margin-top: 10px;">Select Files</button>
+                    </div>
+                </div>
+                
+                <div style="text-align: center; margin-top: 30px;">
+                    <button class="btn btn-primary" style="padding: 12px 30px;">Publish Listing</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dashboard Page -->
+    <div class="page-container" id="dashboard-page">
+        <div class="container">
+            <div class="dashboard">
+                <div class="dashboard-header">
+                    <h2 class="dashboard-title">Your Dashboard</h2>
+                    <div class="balance">Balance: $125.50</div>
+                </div>
+                
+                <div class="tabs">
+                    <div class="tab active" data-tab="orders">Orders</div>
+                    <div class="tab" data-tab="messages">Messages</div>
+                    <div class="tab" data-tab="listings">Your Listings</div>
+                    <div class="tab" data-tab="earnings">Earnings</div>
+                </div>
+                
+                <div class="tab-content active" id="orders">
+                    <div class="orders-list">
+                        <div class="order-item">
+                            <div class="order-info">
+                                <div class="order-title">Legendary Sword of Destiny</div>
+                                <div class="order-status">Order #GT7832 • Placed on Oct 12, 2023</div>
+                            </div>
+                            <div class="status-badge status-pending">Pending Delivery</div>
+                        </div>
+                        
+                        <div class="order-item">
+                            <div class="order-info">
+                                <div class="order-title">Fortnite Account - Rare Skins</div>
+                                <div class="order-status">Order #GT7819 • Placed on Oct 10, 2023</div>
+                            </div>
+                            <div class="status-badge status-completed">Completed</div>
+                        </div>
+                        
+                        <div class="order-item">
+                            <div class="order-info">
+                                <div class="order-title">WoW Mythic+ Boost Service</div>
+                                <div class="order-status">Order #GT7805 • Placed on Oct 5, 2023</div>
+                            </div>
+                            <div class="status-badge status-completed">Completed</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="tab-content" id="messages">
+                    <div class="messages-list">
+                        <div class="message-item">
+                            <div class="message-info">
+                                <div class="message-sender">EliteGamer123</div>
+                                <div class="message-time">Today, 2:30 PM</div>
+                            </div>
+                            <div class="message-preview">Hey, when can you deliver the sword?</div>
+                        </div>
+                        
+                        <div class="message-item">
+                            <div class="message-info">
+                                <div class="message-sender">ProBoosters</div>
+                                <div class="message-time">Yesterday, 5:45 PM</div>
+                            </div>
+                            <div class="message-preview">Your boost is complete! Please confirm...</div>
+                        </div>
+                        
+                        <div class="message-item">
+                            <div class="message-info">
+                                <div class="message-sender">GameTrade Support</div>
+                                <div class="message-time">Oct 8, 2023</div>
+                            </div>
+                            <div class="message-preview">Your account verification is complete.</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="tab-content" id="listings">
+                    <div class="listings-list">
+                        <div class="listing-item">
+                            <div class="listing-info">
+                                <div class="listing-title">Legendary Sword of Destiny</div>
+                                <div class="listing-status">Listed on Oct 5, 2023 • 3 sold</div>
+                            </div>
+                            <div class="action-buttons">
+                                <button class="btn btn-outline">Edit</button>
+                                <button class="btn btn-danger">Delete</button>
+                            </div>
+                        </div>
+                        
+                        <div class="listing-item">
+                            <div class="listing-info">
+                                <div class="listing-title">Rare Fortnite Skin Bundle</div>
+                                <div class="listing-status">Listed on Sep 28, 2023 • 12 sold</div>
+                            </div>
+                            <div class="action-buttons">
+                                <button class="btn btn-outline">Edit</button>
+                                <button class="btn btn-danger">Delete</button>
+                            </div>
+                        </div>
+                    </div>
                     
-                    <div class="chat-input">
-                        <input type="text" placeholder="Type your message...">
-                        <button>➤</button>
+                    <div style="text-align: center; margin-top: 20px;">
+                        <a href="#" class="btn btn-primary" data-page="sell">Create New Listing</a>
+                    </div>
+                </div>
+                
+                <div class="tab-content" id="earnings">
+                    <div style="text-align: center; padding: 40px;">
+                        <h3>Earnings Overview</h3>
+                        <div style="font-size: 32px; font-weight: 700; color: var(--primary); margin: 20px 0;">$342.50</div>
+                        <p>Total earnings from 15 sales</p>
+                        
+                        <div style="display: flex; justify-content: center; gap: 30px; margin-top: 30px;">
+                            <div class="stat">
+                                <div class="stat-value">$125.50</div>
+                                <div class="stat-label">Available</div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-value">$217.00</div>
+                                <div class="stat-label">Pending</div>
+                            </div>
+                        </div>
+                        
+                        <button class="btn btn-primary" style="margin-top: 30px;">Withdraw Funds</button>
                     </div>
                 </div>
             </div>
         </div>
-    </section>
+    </div>
 
     <!-- Footer -->
     <footer>
@@ -879,44 +1336,299 @@
         </div>
     </footer>
 
+    <!-- Login Modal -->
+    <div class="modal" id="loginModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">Log In</h2>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Email or Username</label>
+                <input type="text" class="form-control">
+            </div>
+            <div class="form-group">
+                <label class="form-label">Password</label>
+                <input type="password" class="form-control">
+            </div>
+            <div class="form-group">
+                <button class="btn btn-primary" style="width: 100%;">Log In</button>
+            </div>
+            <div style="text-align: center;">
+                <p>Don't have an account? <a href="#" id="showSignup">Sign up</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Signup Modal -->
+    <div class="modal" id="signupModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">Sign Up</h2>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Username</label>
+                <input type="text" class="form-control">
+            </div>
+            <div class="form-group">
+                <label class="form-label">Email</label>
+                <input type="email" class="form-control">
+            </div>
+            <div class="form-group">
+                <label class="form-label">Password</label>
+                <input type="password" class="form-control">
+            </div>
+            <div class="form-group">
+                <label class="form-label">Confirm Password</label>
+                <input type="password" class="form-control">
+            </div>
+            <div class="form-group">
+                <button class="btn btn-primary" style="width: 100%;">Create Account</button>
+            </div>
+            <div style="text-align: center;">
+                <p>Already have an account? <a href="#" id="showLogin">Log in</a></p>
+            </div>
+        </div>
+    </div>
+
     <script>
-        // Tab functionality
-        document.querySelectorAll('.tab').forEach(tab => {
-            tab.addEventListener('click', () => {
-                // Remove active class from all tabs and contents
-                document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
-                document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+        // Sample product data
+        const products = [
+            {
+                id: 1,
+                title: "Legendary Sword of Destiny",
+                seller: "EliteGamer123",
+                price: 45.99,
+                rating: "★★★★★ (128)",
+                category: "MMORPG",
+                description: "This legendary sword is one of the rarest items in the game, with only 50 in existence. It provides +50 strength, +30 agility, and a special ability that deals 200% damage to dragon-type enemies.",
+                categoryFull: "MMORPG • In-Game Item"
+            },
+            {
+                id: 2,
+                title: "Fortnite Account - Rare Skins",
+                seller: "SkinTrader",
+                price: 89.50,
+                rating: "★★★★☆ (64)",
+                category: "Battle Royale",
+                description: "Fortnite account with over 50 rare skins including Galaxy, IKONIK, and Honor Guard. Account level 350 with all battle passes completed up to Chapter 3.",
+                categoryFull: "Battle Royale • Game Account"
+            },
+            {
+                id: 3,
+                title: "WoW Mythic+ Boost Service",
+                seller: "ProBoosters",
+                price: 25.00,
+                rating: "★★★★★ (342)",
+                category: "MMORPG",
+                description: "Professional Mythic+ dungeon boost service. We'll help you complete any dungeon at +15 level or higher. Fast and reliable service with experienced players.",
+                categoryFull: "MMORPG • Boosting Service"
+            },
+            {
+                id: 4,
+                title: "God of War Ragnarok PS5 Code",
+                seller: "CodeMaster",
+                price: 49.99,
+                rating: "★★★★★ (89)",
+                category: "Action",
+                description: "Digital download code for God of War Ragnarok on PlayStation 5. Instant delivery after purchase. Region-free code works worldwide.",
+                categoryFull: "Action • Game Code"
+            },
+            {
+                id: 5,
+                title: "Valorant Radiant Boost",
+                seller: "BoostKing",
+                price: 120.00,
+                rating: "★★★★★ (203)",
+                category: "FPS",
+                description: "Get to Radiant rank in Valorant with our professional boosting service. We use safe methods and can complete the boost within 3-5 days.",
+                categoryFull: "FPS • Boosting Service"
+            },
+            {
+                id: 6,
+                title: "Minecraft Realm Setup",
+                seller: "MineExpert",
+                price: 15.00,
+                rating: "★★★★☆ (47)",
+                category: "Sandbox",
+                description: "Professional Minecraft realm setup service. We'll configure your server with plugins, custom worlds, and optimized settings for the best performance.",
+                categoryFull: "Sandbox • Service"
+            }
+        ];
+
+        // DOM Elements
+        const pageContainers = document.querySelectorAll('.page-container');
+        const navLinks = document.querySelectorAll('.nav-links a, .logo');
+        const loginBtn = document.getElementById('loginBtn');
+        const signupBtn = document.getElementById('signupBtn');
+        const loginModal = document.getElementById('loginModal');
+        const signupModal = document.getElementById('signupModal');
+        const modalCloses = document.querySelectorAll('.modal-close');
+        const showSignup = document.getElementById('showSignup');
+        const showLogin = document.getElementById('showLogin');
+        const productCards = document.querySelectorAll('.product-card');
+        const marketplaceProducts = document.querySelector('#marketplace-page .products');
+        const tabs = document.querySelectorAll('.tab');
+        const tabContents = document.querySelectorAll('.tab-content');
+        const chatContacts = document.querySelectorAll('.chat-contact');
+        const chatSendBtn = document.querySelector('.chat-input button');
+        const chatInput = document.querySelector('.chat-input input');
+
+        // Navigation
+        navLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const page = link.getAttribute('data-page');
                 
-                // Add active class to clicked tab
+                // Update active nav link
+                navLinks.forEach(navLink => {
+                    if (navLink.classList.contains('nav-links')) return;
+                    navLink.classList.remove('active');
+                });
+                link.classList.add('active');
+                
+                // Show selected page
+                pageContainers.forEach(container => {
+                    container.classList.remove('active');
+                });
+                document.getElementById(`${page}-page`).classList.add('active');
+                
+                // If marketplace page, load products
+                if (page === 'marketplace') {
+                    loadMarketplaceProducts();
+                }
+            });
+        });
+
+        // Load marketplace products
+        function loadMarketplaceProducts() {
+            marketplaceProducts.innerHTML = '';
+            
+            products.forEach(product => {
+                const productCard = document.createElement('div');
+                productCard.className = 'product-card';
+                productCard.setAttribute('data-product', product.id);
+                
+                productCard.innerHTML = `
+                    <div class="product-image">
+                        [${product.title} Image]
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">${product.title}</h3>
+                        <div class="product-seller">
+                            <div class="seller-avatar"></div>
+                            ${product.seller}
+                        </div>
+                        <div class="product-price">$${product.price.toFixed(2)}</div>
+                        <div class="product-meta">
+                            <div class="rating">${product.rating}</div>
+                            <div>${product.category}</div>
+                        </div>
+                    </div>
+                `;
+                
+                productCard.addEventListener('click', () => {
+                    showProductDetail(product.id);
+                });
+                
+                marketplaceProducts.appendChild(productCard);
+            });
+        }
+
+        // Show product detail
+        function showProductDetail(productId) {
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+            
+            // Update product page with product data
+            document.getElementById('product-category').textContent = product.categoryFull;
+            document.getElementById('product-name').textContent = product.title;
+            document.getElementById('product-price').textContent = `$${product.price.toFixed(2)}`;
+            document.getElementById('product-description').textContent = product.description;
+            document.getElementById('seller-name').textContent = product.seller;
+            
+            // Show product page
+            pageContainers.forEach(container => {
+                container.classList.remove('active');
+            });
+            document.getElementById('product-page').classList.add('active');
+            
+            // Update nav (product page isn't in nav)
+            navLinks.forEach(link => {
+                if (link.classList.contains('nav-links')) return;
+                link.classList.remove('active');
+            });
+        }
+
+        // Modal functionality
+        loginBtn.addEventListener('click', () => {
+            loginModal.classList.add('active');
+        });
+
+        signupBtn.addEventListener('click', () => {
+            signupModal.classList.add('active');
+        });
+
+        modalCloses.forEach(close => {
+            close.addEventListener('click', () => {
+                loginModal.classList.remove('active');
+                signupModal.classList.remove('active');
+            });
+        });
+
+        showSignup.addEventListener('click', (e) => {
+            e.preventDefault();
+            loginModal.classList.remove('active');
+            signupModal.classList.add('active');
+        });
+
+        showLogin.addEventListener('click', (e) => {
+            e.preventDefault();
+            signupModal.classList.remove('active');
+            loginModal.classList.add('active');
+        });
+
+        // Close modal when clicking outside
+        window.addEventListener('click', (e) => {
+            if (e.target === loginModal) {
+                loginModal.classList.remove('active');
+            }
+            if (e.target === signupModal) {
+                signupModal.classList.remove('active');
+            }
+        });
+
+        // Dashboard tabs
+        tabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                const tabId = tab.getAttribute('data-tab');
+                
+                // Update active tab
+                tabs.forEach(t => t.classList.remove('active'));
                 tab.classList.add('active');
                 
                 // Show corresponding content
-                const tabId = tab.getAttribute('data-tab');
+                tabContents.forEach(content => {
+                    content.classList.remove('active');
+                });
                 document.getElementById(tabId).classList.add('active');
             });
         });
-        
+
         // Chat functionality
-        document.querySelectorAll('.chat-contact').forEach(contact => {
+        chatContacts.forEach(contact => {
             contact.addEventListener('click', () => {
-                document.querySelectorAll('.chat-contact').forEach(c => c.classList.remove('active'));
+                chatContacts.forEach(c => c.classList.remove('active'));
                 contact.classList.add('active');
                 
-                // In a real app, this would load the conversation
                 const contactName = contact.querySelector('.contact-name').textContent;
                 document.querySelector('.chat-header .contact-name').textContent = contactName;
             });
         });
-        
-        // Send message functionality
-        document.querySelector('.chat-input button').addEventListener('click', sendMessage);
-        document.querySelector('.chat-input input').addEventListener('keypress', (e) => {
-            if (e.key === 'Enter') sendMessage();
-        });
-        
+
         function sendMessage() {
-            const input = document.querySelector('.chat-input input');
-            const message = input.value.trim();
+            const message = chatInput.value.trim();
             
             if (message) {
                 const messagesContainer = document.querySelector('.chat-messages');
@@ -926,47 +1638,56 @@
                 messagesContainer.appendChild(newMessage);
                 
                 // Clear input
-                input.value = '';
+                chatInput.value = '';
                 
                 // Scroll to bottom
                 messagesContainer.scrollTop = messagesContainer.scrollHeight;
                 
                 // Simulate reply after a delay
                 setTimeout(() => {
+                    const replies = [
+                        "Thanks for your message! I'll get back to you soon.",
+                        "I'm interested in this item. Can you provide more details?",
+                        "When can you deliver the product?",
+                        "Is the price negotiable?"
+                    ];
+                    const randomReply = replies[Math.floor(Math.random() * replies.length)];
+                    
                     const reply = document.createElement('div');
                     reply.className = 'message received';
-                    reply.textContent = "Thanks for your message! I'll get back to you soon.";
+                    reply.textContent = randomReply;
                     messagesContainer.appendChild(reply);
                     messagesContainer.scrollTop = messagesContainer.scrollHeight;
                 }, 1000);
             }
         }
-        
-        // Product card click functionality
-        document.querySelectorAll('.product-card').forEach(card => {
+
+        chatSendBtn.addEventListener('click', sendMessage);
+        chatInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') sendMessage();
+        });
+
+        // Product card clicks on home page
+        productCards.forEach(card => {
             card.addEventListener('click', () => {
-                alert('Product details would open in a real application');
+                const productId = card.getAttribute('data-product');
+                showProductDetail(parseInt(productId));
             });
         });
-        
+
         // Search functionality
         document.querySelector('.search-bar button').addEventListener('click', () => {
             const query = document.querySelector('.search-bar input').value;
             if (query) {
+                // In a real app, this would filter products
                 alert(`Searching for: ${query}`);
+                // For demo, just go to marketplace
+                document.querySelector('[data-page="marketplace"]').click();
             }
         });
-        
-        // Auth button functionality
-        document.querySelectorAll('.auth-buttons .btn').forEach(button => {
-            button.addEventListener('click', () => {
-                if (button.textContent === 'Log In') {
-                    alert('Login modal would open');
-                } else {
-                    alert('Sign up modal would open');
-                }
-            });
-        });
+
+        // Initialize
+        loadMarketplaceProducts();
     </script>
 </body>
 </html>
